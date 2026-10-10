@@ -146,7 +146,7 @@ def compute_fold_metrics(prediction, ground_truth):
 parser = argparse.ArgumentParser(description='evaluate_10fold.py')
 parser.add_argument("--sc_data", type=str, default='_sc.h5ad')
 parser.add_argument("--st_data", type=str, default='_st.h5ad')
-parser.add_argument("--document", type=str, default='dataset-FISH')
+parser.add_argument("--document", type=str, default='dataset-ML')
 parser.add_argument("--device", type=str, default='cuda:0')
 parser.add_argument("--batch_size", type=int, default=128)
 parser.add_argument("--hidden_size", type=int, default=256)
