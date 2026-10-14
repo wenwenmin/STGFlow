@@ -59,6 +59,8 @@ The default scripts use `device: cuda:0`. An NVIDIA CUDA GPU is therefore requir
 
 ## Data and evaluation protocol
 
+All the datasets used in this paper can be downloaded from url：https://zenodo.org/records/23300270
+
 The training script expects the processed AnnData files and gene list to follow this layout:
 
 ```text
@@ -68,8 +70,6 @@ datasets/<dataset_name>/gene/common_genes.csv
 ```
 
 For the released example, `<dataset_name>` is `dataset-ML`. The file `common_genes.csv` should contain a column named `genes`. STGFlow aligns the scRNA-seq and spatial transcriptomics matrices by these shared genes.
-
-Due to the upload size limit, this anonymous artifact includes only one representative example dataset. The complete collection of datasets will be released upon paper acceptance.
 
 The model is evaluated with gene-level 10-fold cross validation. Each fold holds out a subset of genes for testing, trains on the remaining genes, and reports prediction quality on the held-out genes.
 
