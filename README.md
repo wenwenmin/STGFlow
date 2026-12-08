@@ -1,6 +1,13 @@
 # STGFlow: Anonymous Supplementary Code and Data
+**STGFlow: Spatial-Guided Multimodal Flow Matching for Transcriptomics Generation**
 
 This artifact accompanies the anonymous submission and provides a self-contained reproduction case for the dataset-ML spatial gene-expression prediction experiment. It includes the STGFlow implementation, one fixed experiment configuration, the processed example data files, and an executable demo notebook.
+
+![STGFlow](Fig1.png)
+**Figure 1:** During training, STGFlow learns continuous flow trajectories of noisy measured-gene ST data conditioned on scRNA-seq priors and spatial signals. At inference, it generates ST-missing genes from Gaussian noise via K ODE integration steps.
+
+![STGFlow](Fig2.png)
+**Figure 2:** The framework of STGFlow. (A) Training process: STGFlow learns a conditional velocity field through flow matching with Gaussian-noise interpolation of shared-gene ST expression, guided by scRNA-seq priors and spatial embeddings. (B) Inference process: STGFlow performs ODE-based sampling from Gaussian noise to impute genes missing in ST data. (C) Gaussian Kernel Positional Encoder (GKPE) generates positional embeddings from Gaussian kernel responses over spatial coordinates. (D) ODE sampling trajectory: Illustration of the continuous state transition from noisy representations to clean spatial expression states through iterative ODE updates in latent expression space.
 
 ## Package layout
 
@@ -128,3 +135,6 @@ Demo_ML_dataset/Demo.ipynb
 ```
 
 Open the notebook in a Jupyter-compatible frontend, select the environment in which the dependencies were installed, and run all cells to reproduce the packaged demo workflow.
+
+##  Citing
+STGFlow: Spatial-Guided Multimodal Flow Matching for Transcriptomics Generation, **AAAI 2027**
